@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket Booking Website</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f4f4;
+    }
+
+    nav {
+      background: purple;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+    }
+
+    nav h1 {
+      font-size: 32px;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav ul li {
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(to right, #f3d9ff, #ffe6fa);
+    }
+
+    .hero h2 {
+      font-size: 55px;
+      color: purple;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      background: purple;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .events {
+      padding: 40px;
+    }
+
+    .events h2,
+    .booking h2,
+    .contact h2 {
+      text-align: center;
+      color: purple;
+      font-size: 45px;
+      margin-bottom: 30px;
+    }
+
+    .event-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h3 {
+      color: purple;
+      margin-bottom: 10px;
+    }
+
+    .card-content p {
+      margin: 8px 0;
+    }
+
+    .booking {
+      padding: 40px;
+    }
+
+    form {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .success-message {
+      max-width: 700px;
+      margin: 20px auto;
+      background: #e8ffe8;
+      color: green;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      display: none;
+    }
+
+    .contact {
+      background: white;
+      text-align: center;
+      padding: 80px 20px;
+      margin-top: 40px;
+    }
+
+    .contact p {
+      font-size: 22px;
+      margin: 15px 0;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .hero h2 {
+        font-size: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h1>TicketHub</h1>
+
+    <ul>
+      <li>Home</li>
+      <li>Events</li>
+      <li>Booking</li>
+      <li>Contact</li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h2>Welcome to TicketHub</h2>
+    <p>Book tickets for concerts, movies and sports events easily.</p>
+    <button class="btn">Explore Events</button>
+  </section>
+
+  <section class="events">
+    <h2>Upcoming Events</h2>
+
+    <div class="event-container">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800?auto=format&fit=crop&w=800&q=80" alt="Music Concert">
+
+        <div class="card-content">
+          <h3>Music Concert</h3>
+          <p>📍 Chennai</p>
+          <p>📅 12 June 2026</p>
+          <p><strong>₹999</strong></p>
+          <button class="btn">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80" alt="Movie Premiere">
+
+        <div class="card-content">
+          <h3>Movie Premiere</h3>
+          <p>📍 Bangalore</p>
+          <p>📅 18 June 2026</p>
+          <p><strong>₹499</strong></p>
+          <button class="btn">Book Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=800&q=80" alt="Cricket Match">
+
+        <div class="card-content">
+          <h3>Cricket Match</h3>
+          <p>📍 Mumbai</p>
+          <p>📅 25 June 2026</p>
+          <p><strong>₹1499</strong></p>
+          <button class="btn">Book Now</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="booking">
+    <h2>Ticket Booking & Payment</h2>
+
+    <form id="bookingForm">
+
+      <input type="text" placeholder="Enter Name" required>
+
+      <input type="email" placeholder="Enter Email" required>
+
+      <select required>
+        <option value="">Select Event</option>
+        <option>Music Concert</option>
+        <option>Movie Premiere</option>
+        <option>Cricket Match</option>
+      </select>
+
+      <input type="number" placeholder="Number of Tickets" required>
+
+      <select required>
+        <option>UPI</option>
+        <option>Credit Card</option>
+        <option>Debit Card</option>
+        <option>Net Banking</option>
+        <option>Cash on Counter</option>
+      </select>
+
+      <input type="text" placeholder="Payment Details" required>
+
+      <button type="submit" class="btn" style="width:100%;">
+        Confirm Booking
+      </button>
+    </form>
+
+    <div class="success-message" id="successMessage"></div>
+  </section>
+
+  <section class="contact">
+    <h2>Contact Us</h2>
+
+    <p>📧 support@tickethub.com</p>
+    <p>📞 +91 9876543210</p>
+    <p>📍 Chennai, India</p>
+  </section>
+
+  <script>
+    const bookingForm = document.getElementById('bookingForm');
+    const successMessage = document.getElementById('successMessage');
+
+    bookingForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const seatNumber = 'A' + Math.floor(Math.random() * 50 + 1);
+
+      successMessage.style.display = 'block';
+      successMessage.innerHTML = `
+        🎉 Ticket Booked Successfully!<br>
+        Payment Completed Successfully.<br><br>
+        Your Seat Number: <strong>${seatNumber}</strong>
+      `;
+
+      bookingForm.reset();
+    });
+  </script>
+
+</body>
+</html>
